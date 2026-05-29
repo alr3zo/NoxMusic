@@ -1,0 +1,410 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #050505;
+  --card: rgba(255,255,255,0.06);
+  --text: #ffffff;
+  --secondary: #b8b8b8;
+  --border: rgba(255,255,255,0.08);
+}
+
+body.light {
+  --bg: #f3f3f3;
+  --card: rgba(255,255,255,0.8);
+  --text: #111;
+  --secondary: #555;
+  --border: rgba(0,0,0,0.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  transition: 0.4s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.bg-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.25;
+}
+
+.glow1 {
+  background: #ffffff;
+  top: -150px;
+  left: -100px;
+  animation: float1 10s infinite alternate;
+}
+
+.glow2 {
+  background: #555;
+  bottom: -150px;
+  right: -100px;
+  animation: float2 12s infinite alternate;
+}
+
+@keyframes float1 {
+  from {
+    transform: translateY(0px);
+  }
+
+  to {
+    transform: translateY(80px);
+  }
+}
+
+@keyframes float2 {
+  from {
+    transform: translateX(0px);
+  }
+
+  to {
+    transform: translateX(-70px);
+  }
+}
+
+/* NAVBAR */
+nav {
+  width: 100%;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  backdrop-filter: blur(20px);
+  background: rgba(0,0,0,0.35);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+body.light nav ul li a {
+  color: black;
+}
+
+nav ul li a:hover {
+  opacity: 0.6;
+}
+
+#themeToggle {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  background: white;
+  transition: 0.3s;
+}
+
+#themeToggle:hover {
+  transform: rotate(180deg) scale(1.08);
+}
+
+/* HERO */
+.hero {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  animation: zoom 8s linear infinite;
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(1.1);
+  }
+
+  to {
+    transform: scale(1.2);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2));
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 120px;
+  left: 8%;
+  z-index: 10;
+}
+
+.hero-content h1 {
+  font-size: 5rem;
+  margin-bottom: 15px;
+  animation: fadeUp 1.5s ease;
+}
+
+.hero-content p {
+  color: #ddd;
+  font-size: 1.2rem;
+  animation: fadeUp 2s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TRACKS */
+.tracks {
+  padding: 100px 7%;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2.7rem;
+}
+
+.section-header p {
+  color: var(--secondary);
+}
+
+.track-list {
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  scroll-behavior: smooth;
+}
+
+.track-list::-webkit-scrollbar {
+  height: 10px;
+}
+
+.track-list::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 20px;
+}
+
+.track-card {
+  min-width: 320px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 18px;
+  backdrop-filter: blur(20px);
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.track-card::before {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  top: -50px;
+  right: -50px;
+}
+
+.track-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.track-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.track-info h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.track-info span {
+  color: var(--secondary);
+}
+
+.track-card button {
+  margin-top: 18px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: white;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.track-card button:hover {
+  transform: scale(1.12);
+}
+
+/* SUPPORT */
+.support {
+  padding: 100px 7%;
+}
+
+.support-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 50px;
+  backdrop-filter: blur(20px);
+}
+
+.support-box h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.support-box p {
+  color: var(--secondary);
+  max-width: 700px;
+  line-height: 1.8;
+}
+
+form {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+form input,
+form textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 15px;
+  color: var(--text);
+  outline: none;
+}
+
+form textarea {
+  height: 160px;
+  resize: none;
+}
+
+form button {
+  height: 60px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+form button:hover {
+  transform: scale(1.02);
+}
+
+/* ABOUT */
+.about {
+  padding: 100px 7%;
+}
+
+.about-content {
+  max-width: 900px;
+}
+
+.about-content h2 {
+  font-size: 2.8rem;
+  margin-bottom: 25px;
+}
+
+.about-content p {
+  line-height: 2;
+  color: var(--secondary);
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+}
+
+footer {
+  padding: 40px;
+  text-align: center;
+  color: var(--secondary);
+}
+
+/* MOBILE */
+@media(max-width: 900px) {
+
+  nav ul {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+
+  .track-card {
+    min-width: 280px;
+  }
+
+  .support-box {
+    padding: 30px;
+  }
+}
